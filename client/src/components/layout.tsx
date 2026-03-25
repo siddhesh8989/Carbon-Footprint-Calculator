@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Leaf, LayoutDashboard, Home } from "lucide-react";
+import { Leaf, LayoutDashboard, Home, FlaskConical } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -41,6 +41,17 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               <LayoutDashboard className="w-4 h-4" />
               <span className="hidden sm:inline">Dashboard</span>
+            </Link>
+            <Link 
+              href="/ml-insights" 
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                location === "/ml-insights" 
+                  ? "bg-violet-500/10 text-violet-600" 
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              }`}
+            >
+              <FlaskConical className="w-4 h-4" />
+              <span className="hidden sm:inline">ML Insights</span>
             </Link>
           </nav>
         </div>
