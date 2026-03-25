@@ -1,0 +1,215 @@
+Upgrade the existing Carbon Footprint Calculator project with the following changes.
+
+IMPORTANT:
+- DO NOT change the current TypeScript + frontend + server architecture
+- DO NOT convert to Python or Flask
+- DO NOT introduce any database
+- Ensure the app runs without errors after modifications
+
+-----------------------------------------
+1. REMOVE DATABASE COMPLETELY
+-----------------------------------------
+
+- Delete or stop using:
+  db.ts
+  storage.ts
+  drizzle.config.ts
+
+- Remove all imports referencing:
+  database
+  drizzle
+  SQL queries
+
+- Remove database usage from:
+  routes.ts
+  server logic
+
+- Ensure no broken imports remain
+
+-----------------------------------------
+2. IMPLEMENT IN-MEMORY STORAGE
+-----------------------------------------
+
+Create a simple memory store inside server:
+
+Example:
+const recentCalculations: any[] = [];
+
+Rules:
+- Store only last 5 results
+- Use:
+  recentCalculations.unshift(newData)
+  if (recentCalculations.length > 5) recentCalculations.pop()
+
+- Data resets when server restarts (no persistence)
+
+-----------------------------------------
+3. UPDATE API ROUTES
+-----------------------------------------
+
+POST /calculate
+- Accept user input
+- Compute emissions
+- Store result in memory
+- Return:
+  {
+    totalCO2,
+    categoryBreakdown,
+    carbonScore,
+    aiPrediction,
+    insights,
+    recommendations
+  }
+
+GET /recent
+- Return last 5 calculations
+
+-----------------------------------------
+4. ADD NOVEL FEATURES (MANDATORY)
+-----------------------------------------
+
+A. Carbon Score System
+- Range: 0–100
+- Logic:
+  <2000 → 90–100 (Eco-Friendly)
+  2000–4000 → 60–89 (Moderate)
+  >4000 → <60 (High Emission)
+
+Return:
+{
+  score: number,
+  level: "Eco-Friendly" | "Moderate" | "High Emission"
+}
+
+-----------------------------------------
+
+B. Dual Calculation (KEY NOVELTY)
+-----------------------------------------
+
+1. Base Emission:
+- Use emission factors
+
+2. AI-like Prediction:
+- Slightly adjust result using weighted logic:
+  aiCO2 = baseCO2 * (0.9 + random variation 0.05–0.15)
+
+Return both values
+
+-----------------------------------------
+
+C. Real-Time Simulation
+-----------------------------------------
+
+Frontend:
+- Add sliders:
+  travelReduction (%)
+  electricityReduction (%)
+
+- Recalculate instantly using JS (no API call)
+
+Show:
+- Original CO2
+- Reduced CO2
+- % improvement
+
+-----------------------------------------
+
+D. Smart Insights
+-----------------------------------------
+
+Detect highest emission category:
+- transport
+- electricity
+- food
+- waste
+
+Return message:
+"Transport contributes the highest emissions due to high usage."
+
+-----------------------------------------
+
+E. Dynamic Recommendations
+-----------------------------------------
+
+IF transport high:
+→ suggest public transport, EV
+
+IF electricity high:
+→ suggest LED, reduce usage
+
+IF food high:
+→ suggest plant-based diet
+
+Also include:
+"Potential reduction: X kg CO2/year"
+
+-----------------------------------------
+
+5. CALCULATION LOGIC
+-----------------------------------------
+
+Transport:
+- car: 0.21 kg/km
+- bike: 0.1 kg/km
+- public: 0.05 kg/km
+
+Electricity:
+- 0.82 kg per kWh
+
+Food:
+- veg: 1.5 kg/day
+- non-veg: 3.0 kg/day
+
+Waste:
+- 0.5 kg per kg waste
+
+Compute annual CO2
+
+-----------------------------------------
+6. UI IMPROVEMENTS
+-----------------------------------------
+
+Update dashboard:
+
+Add:
+- Carbon Score Card (big highlight)
+- AI Prediction vs Actual comparison
+- Pie Chart (category breakdown)
+- Bar Chart (comparison with average 4000 kg/year)
+- Insights section
+- Recommendations section
+- Simulation sliders section
+- Recent activity list (last 5)
+
+Use:
+- Modern green theme
+- Card layout
+- Icons
+
+-----------------------------------------
+7. FINAL OUTPUT
+-----------------------------------------
+
+Dashboard must show:
+
+- Total CO2
+- AI predicted CO2
+- Carbon Score + Level
+- Category breakdown
+- Insights
+- Recommendations
+- Simulation impact
+- Comparison vs average
+- Recent history (in-memory)
+
+-----------------------------------------
+FINAL GOAL
+-----------------------------------------
+
+Transform the app into a SMART AI-BASED CARBON ANALYSIS SYSTEM with:
+
+- Zero database dependency
+- Real-time simulation
+- AI-like prediction
+- Personalized insights
+- Strong academic novelty
