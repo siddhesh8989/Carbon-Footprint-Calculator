@@ -15,6 +15,7 @@ import { Layout } from "@/components/layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { RecommendationCard } from "@/components/recommendation-card";
+import { CarbonPassport } from "@/components/carbon-passport";
 import { type EmissionResult } from "@shared/schema";
 
 const SCORE_COLORS: Record<string, string> = {
@@ -406,7 +407,12 @@ export default function Dashboard() {
         </Card>
       </motion.div>
 
-      {/* Row 5: Recent Activity */}
+      {/* Row 5: Carbon Passport */}
+      <div className="mb-6">
+        <CarbonPassport emission={latest} />
+      </div>
+
+      {/* Row 6: Recent Activity */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
         <Card className="glass-card">
           <CardHeader>
