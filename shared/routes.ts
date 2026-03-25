@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { insertEmissionSchema, emissions } from "./schema";
+import { insertEmissionSchema, emissionResultSchema } from "./schema";
 
 export const errorSchemas = {
   validation: z.object({
@@ -18,18 +18,18 @@ export const api = {
       path: "/api/emissions" as const,
       input: insertEmissionSchema,
       responses: {
-        201: z.custom<typeof emissions.$inferSelect>(),
+        201: emissionResultSchema,
         400: errorSchemas.validation,
-      }
+      },
     },
     list: {
       method: "GET" as const,
-      path: "/api/emissions" as const,
+      path: "/api/recent" as const,
       responses: {
-        200: z.array(z.custom<typeof emissions.$inferSelect>()),
-      }
-    }
-  }
+        200: z.array(emissionResultSchema),
+      },
+    },
+  },
 };
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {

@@ -1,36 +1,38 @@
-import { pgTable, text, serial, real, timestamp } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const emissions = pgTable("emissions", {
-  id: serial("id").primaryKey(),
-  travelDistance: real("travel_distance").notNull(), // Daily travel distance in km
-  transportType: text("transport_type").notNull(), // car, bike, public_transport
-  electricityConsumption: real("electricity_consumption").notNull(), // Monthly electricity in kWh
-  dietType: text("diet_type").notNull(), // vegetarian, non_vegetarian, vegan
-  wasteGeneration: real("waste_generation").notNull(), // Weekly waste in kg
-  
-  // Calculated emissions (kg CO2 per year)
-  transportEmission: real("transport_emission").notNull(),
-  electricityEmission: real("electricity_emission").notNull(),
-  foodEmission: real("food_emission").notNull(),
-  wasteEmission: real("waste_emission").notNull(),
-  totalEmission: real("total_emission").notNull(),
-  
-  createdAt: timestamp("created_at").defaultNow(),
+export const insertEmissionSchema = z.object({
+  travelDistance: z.coerce.number().min(0, "Distance must be positive"),
+  transportType: z.enum(["car", "bike", "public_transport"]),
+  electricityConsumption: z.coerce.number().min(0, "Consumption must be positive"),
+  dietType: z.enum(["vegetarian", "non_vegetarian", "vegan"]),
+  wasteGeneration: z.coerce.number().min(0, "Waste must be positive"),
 });
 
-export const insertEmissionSchema = createInsertSchema(emissions).pick({
-  travelDistance: true,
-  transportType: true,
-  electricityConsumption: true,
-  dietType: true,
-  wasteGeneration: true,
+export const carbonScoreSchema = z.object({
+  score: z.number(),
+  level: z.enum(["Eco-Friendly", "Moderate", "High Emission"]),
+});
+
+export const emissionResultSchema = z.object({
+  id: z.number(),
+  travelDistance: z.number(),
+  transportType: z.string(),
+  electricityConsumption: z.number(),
+  dietType: z.string(),
+  wasteGeneration: z.number(),
+  transportEmission: z.number(),
+  electricityEmission: z.number(),
+  foodEmission: z.number(),
+  wasteEmission: z.number(),
+  totalCO2: z.number(),
+  aiCO2: z.number(),
+  carbonScore: carbonScoreSchema,
+  insights: z.string(),
+  recommendations: z.array(z.string()),
+  potentialReduction: z.number(),
+  createdAt: z.string(),
 });
 
 export type InsertEmission = z.infer<typeof insertEmissionSchema>;
-export type Emission = typeof emissions.$inferSelect;
-
-export type CreateEmissionRequest = InsertEmission;
-export type EmissionResponse = Emission;
-export type EmissionsListResponse = Emission[];
+export type EmissionResult = z.infer<typeof emissionResultSchema>;
+export type CarbonScore = z.infer<typeof carbonScoreSchema>;

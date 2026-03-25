@@ -1,20 +1,21 @@
-import { db } from "./db";
-import { emissions, type InsertEmission, type Emission } from "@shared/schema";
+import { type EmissionResult } from "@shared/schema";
 
-export interface IStorage {
-  createEmission(emission: Omit<Emission, "id" | "createdAt">): Promise<Emission>;
-  getEmissions(): Promise<Emission[]>;
-}
+const recentCalculations: EmissionResult[] = [];
+let nextId = 1;
 
-export class DatabaseStorage implements IStorage {
-  async createEmission(emissionData: Omit<Emission, "id" | "createdAt">): Promise<Emission> {
-    const [emission] = await db.insert(emissions).values(emissionData).returning();
-    return emission;
-  }
+export const storage = {
+  createEmission(data: Omit<EmissionResult, "id" | "createdAt">): EmissionResult {
+    const result: EmissionResult = {
+      ...data,
+      id: nextId++,
+      createdAt: new Date().toISOString(),
+    };
+    recentCalculations.unshift(result);
+    if (recentCalculations.length > 5) recentCalculations.pop();
+    return result;
+  },
 
-  async getEmissions(): Promise<Emission[]> {
-    return await db.select().from(emissions).orderBy(emissions.createdAt);
-  }
-}
-
-export const storage = new DatabaseStorage();
+  getRecentCalculations(): EmissionResult[] {
+    return recentCalculations;
+  },
+};

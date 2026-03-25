@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, buildUrl, type EmissionInput } from "@shared/routes";
+import { api, type EmissionInput } from "@shared/routes";
 import { z } from "zod";
 
 function parseWithLogging<T>(schema: z.ZodSchema<T>, data: unknown, label: string): T {
@@ -16,7 +16,7 @@ export function useEmissions() {
     queryKey: [api.emissions.list.path],
     queryFn: async () => {
       const res = await fetch(api.emissions.list.path, { credentials: "include" });
-      if (!res.ok) throw new Error("Failed to fetch emissions");
+      if (!res.ok) throw new Error("Failed to fetch recent calculations");
       const data = await res.json();
       return parseWithLogging(api.emissions.list.responses[200], data, "emissions.list");
     },
@@ -25,7 +25,7 @@ export function useEmissions() {
 
 export function useCreateEmission() {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: async (data: EmissionInput) => {
       const validated = api.emissions.create.input.parse(data);
@@ -35,7 +35,7 @@ export function useCreateEmission() {
         body: JSON.stringify(validated),
         credentials: "include",
       });
-      
+
       if (!res.ok) {
         if (res.status === 400) {
           const error = api.emissions.create.responses[400].parse(await res.json());
@@ -43,7 +43,7 @@ export function useCreateEmission() {
         }
         throw new Error("Failed to calculate emissions");
       }
-      
+
       const responseData = await res.json();
       return parseWithLogging(api.emissions.create.responses[201], responseData, "emissions.create");
     },
