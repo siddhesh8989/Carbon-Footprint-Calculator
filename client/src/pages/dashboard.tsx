@@ -68,10 +68,11 @@ export default function Dashboard() {
           <p className="text-muted-foreground mb-8">
             You haven't calculated your carbon footprint yet. Enter your details to see your personalized dashboard.
           </p>
-          <Link href="/">
-            <a className="px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/30 transition-all">
-              Calculate Now
-            </a>
+          <Link
+            href="/"
+            className="px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:shadow-lg hover:shadow-primary/30 transition-all"
+          >
+            Calculate Now
           </Link>
         </div>
       </Layout>
@@ -110,10 +111,12 @@ export default function Dashboard() {
           <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">Smart Carbon Analysis</h1>
           <p className="text-muted-foreground mt-2">AI-powered breakdown of your environmental impact.</p>
         </div>
-        <Link href="/">
-          <a className="hidden sm:flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors bg-secondary px-4 py-2 rounded-lg hover:bg-secondary/80" data-testid="link-recalculate">
-            <ArrowLeft className="w-4 h-4" /> Recalculate
-          </a>
+        <Link
+          href="/"
+          className="hidden sm:flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors bg-secondary px-4 py-2 rounded-lg hover:bg-secondary/80"
+          data-testid="link-recalculate"
+        >
+          <ArrowLeft className="w-4 h-4" /> Recalculate
         </Link>
       </div>
 

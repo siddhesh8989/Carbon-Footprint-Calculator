@@ -243,12 +243,9 @@ cd EcoTrack-Carbon-Footprint-Analyzer
 
 # 2. Install dependencies
 npm install
-
-# 3. (Optional) Copy environment template
-cp .env.example .env
 ```
 
-> No database setup or external API keys are required. All configuration variables in `.env.example` are optional and have built-in defaults.
+> No database setup, `.env` file, or external API keys are required. Environment variables (`PORT`, `NODE_ENV` — documented in [`.env.example`](.env.example)) are read directly from the shell environment (for example `PORT=8080 npm start`, or `node --env-file=.env dist/index.cjs` on Node 20.6+).
 
 ### Running in Development Mode
 
