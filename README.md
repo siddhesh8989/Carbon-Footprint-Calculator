@@ -1,4 +1,4 @@
-# EcoTrack — Smart Carbon Footprint Analyzer
+# Carbon Footprint Calculator
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](https://react.dev/)
@@ -7,7 +7,9 @@
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![SDG 13](https://img.shields.io/badge/UN_SDG_13-Climate_Action-3F7E44)](https://sdgs.un.org/goals/goal13)
 
-**EcoTrack** is a full-stack personal carbon footprint calculator and sustainability analytics web application built with **React, TypeScript, Express.js, Tailwind CSS, Recharts, and Zod**. Developed as an academic minor project aligned with **UN Sustainable Development Goal 13 (Climate Action)**, it converts everyday lifestyle habits into annualized CO₂ emission estimates, interactive visualizations, real-time reduction simulations, personalized mitigation recommendations, and a shareable **Carbon Passport** profile.
+**Calculate, analyze and reduce your personal carbon footprint.**
+
+**Carbon Footprint Calculator** is a full-stack sustainability analytics web application built with **React, TypeScript, Express.js, Tailwind CSS, Recharts, and Zod**. Developed as a **B.Tech Computer Science and Engineering — Minor Project** aligned with **UN Sustainable Development Goal 13 — Climate Action**, it converts everyday lifestyle habits into annualized CO₂ emission estimates, interactive visualizations, real-time reduction simulations, personalized mitigation recommendations, and a **Carbon Passport** profile.
 
 ---
 
@@ -35,7 +37,7 @@
 
 While industrial and national greenhouse gas inventories are tracked extensively, individuals rarely have simple, transparent, and interactive tools to quantify how daily choices—commuting, household electricity consumption, dietary habits, and weekly waste—translate into annual CO₂ emissions. Many existing calculators are overly technical, static, and fail to show how concrete behavioral adjustments affect a user's environmental impact.
 
-**EcoTrack** bridges the gap between climate awareness and personal action by pairing standardized emission factors (EPA/IPCC) with an interactive analytics dashboard, real-time "what-if" reduction sliders, personalized guidance, and an educational **ML Insights** research overview.
+**Carbon Footprint Calculator** bridges the gap between climate awareness and personal action by pairing standardized emission factors (EPA/IPCC) with an interactive analytics dashboard, real-time "what-if" reduction sliders, personalized guidance, and an educational **ML Insights** research overview.
 
 ---
 
@@ -53,7 +55,7 @@ While industrial and national greenhouse gas inventories are tracked extensively
 ## Key Features
 
 - **Lifestyle Input Calculator (`/`)**: Validated form (React Hook Form + Zod) capturing daily travel distance & transport mode (`car`, `bike`, `public_transport`), monthly electricity consumption (`kWh`), diet type (`non_vegetarian`, `vegetarian`, `vegan`), and weekly waste generation (`kg`).
-- **Smart Carbon Analysis Dashboard (`/dashboard`)**:
+- **Carbon Footprint Dashboard (`/dashboard`)**:
   - **Total CO₂ Footprint** (kg/year) and equivalent number of mature trees required to offset emissions (`totalCO2 / 21`).
   - **Carbon Score (0–100)** with color-coded classifications: `Eco-Friendly`, `Moderate`, and `High Emission`.
   - **AI Predicted CO₂** comparing a weighted lifestyle adjustment against the deterministic base calculation.
@@ -125,7 +127,7 @@ In development (`npm run dev`), Express mounts Vite in middleware mode so both t
 │   └── src/
 │       ├── main.tsx                      # React DOM entry point
 │       ├── App.tsx                       # Wouter router & providers
-│       ├── index.css                     # Eco-Modernist Tailwind theme & glass styles
+│       ├── index.css                     # Tailwind green sustainability theme & glass styles
 │       ├── pages/
 │       │   ├── home.tsx                  # Lifestyle input calculator form
 │       │   ├── dashboard.tsx             # Analysis dashboard, charts, simulator & history
@@ -238,8 +240,8 @@ Additional public benchmark datasets referenced in the `/ml-insights` research v
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/siddhesh8989/EcoTrack-Carbon-Footprint-Analyzer.git
-cd EcoTrack-Carbon-Footprint-Analyzer
+git clone https://github.com/siddhesh8989/Carbon-Footprint-Calculator.git
+cd Carbon-Footprint-Calculator
 
 # 2. Install dependencies
 npm install
@@ -368,11 +370,11 @@ The following checks were executed and verified on **Node.js v20.17.0 / npm v10.
 | :--- | :--- | :--- |
 | TypeScript Strict Type Check | `npm run check` (`tsc`) | Passed (0 errors) |
 | Production Client + Server Build | `npm run build` | Passed (`dist/public` + `dist/index.cjs` built cleanly) |
-| Frontend Serving | `GET /` on production server | `200 OK` |
+| Frontend Routes & Assets | `GET /`, `/dashboard`, `/ml-insights`, `/favicon.png` | `200 OK` |
 | Empty History Endpoint | `GET /api/recent` | `200 OK` (`[]`) |
-| Emission Calculation | `POST /api/emissions` (valid payload) | `201 Created` with verified totals & score |
-| Input Validation | `POST /api/emissions` (negative distance) | `400 Bad Request` with Zod field error |
-| Populated History Endpoint | `GET /api/recent` | `200 OK` returning stored calculation |
+| Emission Calculation | `POST /api/emissions` (valid Eco-Friendly / Moderate / High payloads) | `201 Created` with verified totals & score |
+| Input Validation | `POST /api/emissions` (negative distance, bad enum, empty payload) | `400 Bad Request` with Zod field error |
+| Populated History Cap | `GET /api/recent` (after 7 submissions) | `200 OK` returning 5 newest calculations |
 
 ---
 
@@ -399,7 +401,7 @@ The following checks were executed and verified on **Node.js v20.17.0 / npm v10.
 
 - **Siddesh Sonawane** — GitHub: [@siddhesh8989](https://github.com/siddhesh8989)
 - **Divya Dharshini K** — Minor Project Collaborator
-- **Academic Context**: Developed as part of the B.Tech Computer Science & Engineering (AI & ML) Minor Project (*Machine Learning Based Carbon Footprint Calculator*, aligned with UN SDG 13 — Climate Action).
+- **Academic Context**: B.Tech Computer Science and Engineering — Minor Project (*Carbon Footprint Calculator*), aligned with **UN Sustainable Development Goal 13 — Climate Action**.
 
 ### References & Credits
 - U.S. EPA Greenhouse Gas Emission Factors Hub

@@ -108,8 +108,8 @@ export default function Dashboard() {
     <Layout>
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">Smart Carbon Analysis</h1>
-          <p className="text-muted-foreground mt-2">AI-powered breakdown of your environmental impact.</p>
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">Carbon Footprint Calculator — Dashboard</h1>
+          <p className="text-muted-foreground mt-2">Calculate, analyze and reduce your personal carbon footprint.</p>
         </div>
         <Link
           href="/"

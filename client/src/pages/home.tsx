@@ -85,15 +85,15 @@ export default function Home() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-2">
             <LeafyGreen className="w-4 h-4" />
-            <span>Measure your impact</span>
+            <span>UN Sustainable Development Goal 13 — Climate Action</span>
           </div>
           
           <h1 className="text-5xl lg:text-7xl font-display font-extrabold leading-tight text-foreground">
-            Understand your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-400">Carbon Footprint</span>.
+            Carbon Footprint <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-400">Calculator</span>
           </h1>
           
           <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
-            Input your daily habits to discover your environmental impact. We'll provide personalized insights to help you live a more sustainable lifestyle.
+            Calculate, analyze and reduce your personal carbon footprint. Input your daily habits across transport, electricity, diet, and waste to receive personalized sustainability insights.
           </p>
 
           <div className="grid grid-cols-2 gap-6 pt-4">

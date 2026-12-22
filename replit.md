@@ -1,7 +1,7 @@
-# Smart Carbon Footprint Analyzer
+# Carbon Footprint Calculator
 
 ## Overview
-A full-stack Carbon Footprint Calculator built with React, Express, and TypeScript. Features AI-like prediction, real-time simulation, eco archetypes, and a Carbon Passport system. Zero database dependency — all storage is in-memory.
+Calculate, analyze and reduce your personal carbon footprint. A full-stack Carbon Footprint Calculator built with React, Express, and TypeScript for a B.Tech Computer Science and Engineering Minor Project aligned with UN Sustainable Development Goal 13 — Climate Action. Features AI-adjusted prediction, real-time simulation, eco archetypes, and a Carbon Passport system. Zero database dependency — all storage is in-memory.
 
 ## Architecture
 - **Frontend**: React + Vite + TailwindCSS + shadcn/ui + Recharts + Framer Motion

@@ -207,7 +207,7 @@ export default function MlInsights() {
           Behind the <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-primary">Intelligence</span>
         </h1>
         <p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">
-          A transparent look at the machine learning algorithms, open datasets, and statistical models that power smart carbon prediction and the AI features in this application.
+          A transparent look at the machine learning algorithms, open datasets, and statistical models that inform carbon footprint prediction and the analytical features in this application.
         </p>
       </motion.div>
 

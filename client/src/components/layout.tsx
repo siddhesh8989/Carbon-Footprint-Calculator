@@ -14,8 +14,8 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-emerald-300 flex items-center justify-center text-white shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
               <Leaf className="w-5 h-5" />
             </div>
-            <span className="font-display font-bold text-xl tracking-tight text-foreground">
-              Eco<span className="text-primary">Track</span>
+            <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-foreground">
+              Carbon Footprint <span className="text-primary">Calculator</span>
             </span>
           </Link>
 
@@ -69,7 +69,10 @@ export function Layout({ children }: { children: ReactNode }) {
       </main>
       
       <footer className="py-6 text-center text-sm text-muted-foreground border-t border-border/50">
-        <p>Take action today for a greener tomorrow.</p>
+        <p className="font-medium text-foreground/80">Carbon Footprint Calculator</p>
+        <p className="text-xs mt-1">
+          B.Tech Computer Science and Engineering — Minor Project · UN Sustainable Development Goal 13 — Climate Action
+        </p>
       </footer>
     </div>
   );

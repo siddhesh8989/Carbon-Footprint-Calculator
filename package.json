@@ -1,7 +1,7 @@
 {
-  "name": "ecotrack-carbon-footprint-analyzer",
+  "name": "carbon-footprint-calculator",
   "version": "1.0.0",
-  "description": "EcoTrack — Smart Carbon Footprint Analyzer: Full-stack web application for personal CO2 estimation, real-time reduction simulation, Carbon Passport profiling, and ML insights.",
+  "description": "Carbon Footprint Calculator — Calculate, analyze and reduce your personal carbon footprint. B.Tech Computer Science and Engineering Minor Project aligned with UN SDG 13 — Climate Action.",
   "type": "module",
   "license": "MIT",
   "engines": {
